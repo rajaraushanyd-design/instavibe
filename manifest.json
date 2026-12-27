@@ -11,7 +11,7 @@
   "description": "INSTAVIBE Social App",
   "icons": [
     {
-      "src": "https://cdn-icons-png + .flaticon.com +
+     "src": "https://flaticon.com", 
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
