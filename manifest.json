@@ -1,4 +1,4 @@
-{
+.{
   "background_color": "#ffffff",
   "dir": "ltr",
   "display": "standalone",
@@ -11,7 +11,7 @@
   "description": "INSTAVIBE Social App",
   "icons": [
     {
-     "src": "https://flaticon.com", 
+      "src": "https://flaticon.com",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
