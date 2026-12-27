@@ -1,10 +1,33 @@
 {
-  "name": "INSTAVIBE",
-  "short_name": "INSTAVIBE",
-  "start_url": "./index.html",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "background_color": "#f8fafc",
+  "name": "INSTAVIBE",
+  "orientation": "any",
+  "scope": "/instavibe/",
+  "short_name": "INSTAVIBE",
+  "start_url": "/instavibe/",
   "theme_color": "#e11d48",
+  "description": "INSTAVIBE Social App",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "INSTAVIBE",
+  "orientation": "any",
+  "scope": "/instavibe/",
+  "short_name": "INSTAVIBE",
+  "start_url": "/instavibe/",
+  "theme_color": "#e11d48",
+  "description": "INSTAVIBE Social App",
   "icons": [
     {
       "src": "https://flaticon.com",
