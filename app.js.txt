@@ -1,0 +1,90 @@
+``javascript
+let userWallet = {
+    username: "Rajdqubs",
+    id: "149394",
+    balance: 1302.20,
+    totalDeposit: 802477,
+    totalWithdraw: 897917,
+    totalReward: 24074.31
+};
+
+function switchTab(tabId) {
+    // यहाँ 'deposit' को भी शामिल कर लिया गया है
+    const tabs = ['home', 'payment', 'statistics', 'my', 'deposit'];
+    
+    tabs.forEach(id => {
+        const tabEl = document.getElementById('tab-' + id);
+        const btnEl = document.getElementById('btn-' + id);
+        
+        if (tabEl) tabEl.classList.add('hidden');
+        if (btnEl) btnEl.classList.remove('active-tab', 'text-emerald-600');
+    });
+
+    const activeTab = document.getElementById('tab-' + tabId);
+    const activeBtn = document.getElementById('btn-' + tabId);
+    
+    if (activeTab) activeTab.classList.remove('hidden');
+    if (activeBtn) activeBtn.classList.add('active-tab', 'text-emerald-600');
+    
+    const appHeader = document.getElementById('app-header');
+    if (appHeader) {
+        if (tabId === 'my' || tabId === 'deposit') {
+            appHeader.classList.add('hidden');
+        } else {
+            appHeader.classList.remove('hidden');
+        }
+    }
+}
+
+function copyUPI() {
+    const upiText = document.getElementById('upi-id-text').innerText;
+    navigator.clipboard.writeText(upiText).then(() => {
+        alert("UPI ID कॉपी हो गई है! अपने पेमेंट ऐप में जाकर पेस्ट करें।");
+    }).catch(err => {
+        alert("कॉपी करने में विफल: " + err);
+    });
+}
+
+function submitDeposit() {
+    const amount = document.getElementById('dep-amount').value.trim();
+    const utr = document.getElementById('dep-utr').value.trim();
+
+    if (!amount || amount <= 0) {
+        alert("कृपया एक वैध डिपॉजिट अमाउंट दर्ज करें!");
+        return;
+    }
+    if (utr.length !== 12 || isNaN(utr)) {
+        alert("कृपया बिल्कुल सही 12 अंकों का UTR / Transaction ID डालें!");
+        return;
+    }
+
+    userWallet.balance += parseFloat(amount);
+    updateUiBalances();
+
+    alert(`सफलतापूर्वक सबमिट किया गया!\n₹${amount} की डिपॉजिट रिक्वेस्ट एडमिन वेरिफिकेशन के लिए भेज दी गई है। UTR: ${utr}`);
+    
+    document.getElementById('dep-amount').value = "";
+    document.getElementById('dep-utr').value = "";
+    switchTab('home');
+}
+
+function claimTask(amount, rate) {
+    const profit = (amount * rate) / 100;
+    userWallet.balance += profit;
+    userWallet.totalReward += profit;
+    updateUiBalances();
+    alert(`सफल! \nआपके खाते में ₹${profit.toFixed(2)} का टास्क कमीशन जोड़ दिया गया है।`);
+}
+
+function updateUiBalances() {
+    const balanceElements = document.querySelectorAll('.user-balance-text');
+    balanceElements.forEach(el => {
+        el.innerText = userWallet.balance.toFixed(2);
+    });
+}
+
+window.onload = function() {
+    const headerName = document.getElementById('header-name');
+    if (headerName) headerName.innerText = userWallet.username;
+    updateUiBalances();
+};
